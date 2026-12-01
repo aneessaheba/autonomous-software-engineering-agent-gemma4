@@ -5,8 +5,9 @@ Both agent variants run end to end with the official harness on an RTX 5090
 Budget: 4.5 minutes and 30 tool calls per task. Each variant ran on the same
 129 tasks, in three shards of 43.
 
-The figures were reported from the lab machine. The per-task rows, traces and
-patches are in the lab results archive, which is not in this repository.
+Per-task rows are in `results/runs/`. Regenerate the tables with
+`gemma-swe report` and `gemma-swe traces` on the run directories; the traces
+and patches are in the lab results archive, which is not in this repository.
 
 ## Resolution rate
 
@@ -42,7 +43,8 @@ scored on 4 x L4 GPUs), `agents/locate` scored 0.15.
 | Median task time | 164 s | 174 s |
 | 90th percentile task time | 276 s | 276 s |
 | Total agent time | 6.14 h | 6.38 h |
-| Median tokens per task | about 240k | about 270k |
+| Median prompt tokens per task | 259,148 | 280,632 |
+| Median completion tokens per task | 7,391 | 7,452 |
 
 | Test outcome | `agents/baseline` | `agents/locate` |
 | :--- | ---: | ---: |
@@ -51,11 +53,41 @@ scored on 4 x L4 GPUs), `agents/locate` scored 0.15.
 | Tests could not be collected | 37 | 37 |
 | Tests not run, killed or timed out | 8 | 5 |
 
+## Did the agent edit the right file?
+
+Comparing each agent patch with the reference patch:
+
+| | `agents/baseline` | `agents/locate` |
+| :--- | ---: | ---: |
+| Produced a source patch | 112 | 117 |
+| Edited a file the reference fix edits | 90 (69.8%) | 90 (69.8%) |
+| Resolved, given it edited such a file | 30 of 90 (33.3%) | 34 of 90 (37.8%) |
+| Resolved without editing such a file | 1 | 1 |
+
+**The skill did not change how often the agent finds the right file.** Both
+variants reach a reference file on exactly 90 of 129 tasks. The model already
+locates code about as well with `git grep` as with the skill, so the offline
+localization gain (48% vs 31% top-1 for the ranker alone) did not carry over to
+the agent. What limits the resolution rate is writing a correct fix once in the
+right file: about two thirds of right-file attempts still fail the tests.
+
+## Tasks no agent can pass here
+
+27 of the 129 tasks have hidden tests that import `inline_snapshot`,
+`dirty_equals` or `orjson`, none of which the sandbox provides (static check
+of the test files; all 27 are fastapi). Neither variant resolved any of them
+in 54 attempts.
+
+| | `agents/baseline` | `agents/locate` |
+| :--- | ---: | ---: |
+| Resolved on the other 102 tasks | 31 (30.4%) | 35 (34.3%) |
+
 ## Use of the localization skill
 
 - Called on 100 of 129 tasks, as the first action on 94.
-- 182 `run_skill_script` calls in total: 103 valid, 79 rejected (43%). Nearly
-  all rejections omit `skill_name` and `file_path` and pass only `args`.
+- 182 `run_skill_script` calls in total: 103 ran, 79 failed (43.4%). Of the
+  failures, 69 omit `skill_name` and `file_path` and pass only `args`, and 10
+  wrap the skill name in literal quotes so it is not found.
 - A valid call takes about 0.2 seconds and counts against the tool-call budget;
   a rejected call does not.
 

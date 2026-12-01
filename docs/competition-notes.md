@@ -153,4 +153,10 @@ Numbers are in `results/local_eval.md`.
   from Python 3.14, while the sandbox runs 3.12).
 - **Lab practicalities:** use `tail -F`, not `tail -f`, on a log that a
   background job has only just created.
+- **Localization is not the bottleneck.** From the raw patches: both variants
+  edit a file the reference fix edits on 90 of 129 tasks, and resolve about a
+  third of those. The skill's offline ranking advantage did not change which
+  file the agent ends up editing.
+- **None of the 27 tasks flagged for missing test packages was resolved** by
+  either variant, which supports treating them as unsolvable in this sandbox.
 

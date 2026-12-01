@@ -22,11 +22,23 @@ find the fault, edit the code, verify, and submit a patch.
 | Resolution rate on all 129 public tasks, official harness on an RTX 5090 | 27.1% (35 of 129; 95% CI 20.2 to 35.4%) with the `repo-locate` skill vs 24.0% (31 of 129) without | [results/local_eval.md](results/local_eval.md) |
 | Paired comparison, skill vs no skill | gained 6 tasks, lost 2, net +4 (sign test p about 0.29) | [results/local_eval.md](results/local_eval.md) |
 | Empty patches | 12 with the skill vs 17 without | [results/local_eval.md](results/local_eval.md) |
+| Agent edits a file the reference fix edits | 69.8% (90 of 129) for both variants | [results/local_eval.md](results/local_eval.md) |
+| Resolution rate excluding 27 tasks whose tests need packages the sandbox lacks | 34.3% (35 of 102) vs 30.4% | [results/local_eval.md](results/local_eval.md) |
 | Kaggle public leaderboard, hidden tasks | 0.15 for `agents/locate` | [results/submissions.md](results/submissions.md) |
 
 The localization numbers use the full issue text as the query and the directory
 prior was chosen on the same 129 tasks, so they are an upper estimate of what
 the agent will see when it writes its own query on unseen repositories.
+
+## What the evaluation showed
+
+The project started from the idea that finding the fault is the hard part. The
+full evaluation says otherwise: with or without the localization skill, the
+agent edits a correct file on 70% of tasks, and then gets the fix right about a
+third of the time. The skill is a better ranker than grep offline, but the model
+was already finding the file. The remaining losses are wrong fixes, time spent
+thinking instead of editing, and new code written under a different name from
+the one the hidden tests import.
 
 ## Approach
 
@@ -68,7 +80,7 @@ src/gemma_swe/
   worktrees.py     Extract Python sources from repository snapshots
   local_eval.py    Run the official two-phase evaluation on a GPU machine
   gold_replay.py   Replay reference patches to find which tasks are solvable
-  analysis/        Dataset statistics, localization benchmark, run reports
+  analysis/        Dataset statistics, localization benchmark, run reports, trace statistics
 scripts/gpu/       Setup and evaluation scripts for a CUDA machine
 results/           Tracked numbers (JSON and Markdown)
 tests/             Unit tests, including the skill run through ADK's real wrapper
