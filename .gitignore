@@ -16,6 +16,7 @@ wandb/
 runs/
 dist/
 *.zip
+*.tgz
 *.parquet
 
 # Python
