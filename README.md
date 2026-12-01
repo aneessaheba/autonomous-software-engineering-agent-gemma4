@@ -19,9 +19,10 @@ find the fault, edit the code, verify, and submit a patch.
 | Fault localization, correct file ranked first | 48.4% with the `repo-locate` skill vs 31.2% for identifier grep | [results/localization.md](results/localization.md) |
 | Fault localization, correct file in top 5 | 75.0% vs 50.8% | [results/localization.md](results/localization.md) |
 | Function-level: a printed line range overlaps the fix (top 5 files) | 70.3% | [results/localization.md](results/localization.md) |
-| Resolution rate, 43-task shard, official harness on an RTX 5090 | 23.3% (10 of 43; 95% CI 13.2 to 37.7%) for both baseline and skill variant | [results/local_eval_shard0.md](results/local_eval_shard0.md) |
-| Timeouts on that shard | 2 with the `repo-locate` skill vs 8 without | [results/local_eval_shard0.md](results/local_eval_shard0.md) |
-| Full 129-task comparison and Kaggle leaderboard score | not yet measured | runs in progress |
+| Resolution rate on all 129 public tasks, official harness on an RTX 5090 | 27.1% (35 of 129; 95% CI 20.2 to 35.4%) with the `repo-locate` skill vs 24.0% (31 of 129) without | [results/local_eval.md](results/local_eval.md) |
+| Paired comparison, skill vs no skill | gained 6 tasks, lost 2, net +4 (sign test p about 0.29) | [results/local_eval.md](results/local_eval.md) |
+| Empty patches | 12 with the skill vs 17 without | [results/local_eval.md](results/local_eval.md) |
+| Kaggle public leaderboard, hidden tasks | 0.15 for `agents/locate` | [results/submissions.md](results/submissions.md) |
 
 The localization numbers use the full issue text as the query and the directory
 prior was chosen on the same 129 tasks, so they are an upper estimate of what
@@ -51,8 +52,8 @@ against a control:
 | :--- | :--- |
 | [agents/baseline](agents/baseline) | Prompt-only single agent, locates code with `git grep` |
 | [agents/locate](agents/locate) | Same agent, starts from the `repo-locate` skill |
-| [agents/locate-v2](agents/locate-v2) | Fixes found in the first GPU run: unambiguous skill call, a rule for new public names, 40 tool calls. Not yet evaluated |
-| [agents/locate-v2-fast](agents/locate-v2-fast) | `locate-v2` with a 1,024-token thinking budget. Not yet evaluated |
+| [agents/locate-v2](agents/locate-v2) | Fixes from the failure analysis: unambiguous skill call, a rule for new public names, 40 tool calls. Not evaluated locally |
+| [agents/locate-v2-fast](agents/locate-v2-fast) | `locate-v2` with a 1,024-token thinking budget. Not evaluated locally |
 
 ## Repository layout
 

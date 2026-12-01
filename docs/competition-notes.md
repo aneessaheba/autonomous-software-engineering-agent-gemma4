@@ -134,3 +134,23 @@ Numbers are in `results/local_eval_shard0.md`. What they changed:
   class, constant or script, the agent must use the exact name and location, or
   every test fails at import.
 
+## Findings from the full 129-task comparison (2026-11-30)
+
+Numbers are in `results/local_eval.md`.
+
+- **The skill helps a little: 35 vs 31 of 129 resolved**, a net gain of 4 that
+  is not statistically established. Its clearer effect is fewer empty patches,
+  12 vs 17.
+- **43% of skill calls are malformed** across the full set, the same as on the
+  first shard. The gain came despite this, which is the case for `locate-v2`.
+- **The run fits Kaggle's limit.** 129 tasks took 6.4 hours of agent time on a
+  5090, and submission 58980966 with the same budget completed on Kaggle.
+- **The leaderboard score is lower than the local rate:** 0.15 against 27.1%.
+  The hidden tasks come from private repositories and run on slower GPUs, so
+  more of them reach the time limit; the public repositories are also ones the
+  model has likely seen.
+- **Missing test modules** also include `annotationlib` (standard library only
+  from Python 3.14, while the sandbox runs 3.12).
+- **Lab practicalities:** use `tail -F`, not `tail -f`, on a log that a
+  background job has only just created.
+
