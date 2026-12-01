@@ -83,6 +83,12 @@ def _cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_traces(args: argparse.Namespace) -> int:
+    from gemma_swe.analysis import trace_stats
+
+    return trace_stats.main(args.results_dirs)
+
+
 def _cmd_validate(args: argparse.Namespace) -> int:
     from gemma_swe.submission import validate
 
@@ -142,6 +148,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--gold", help="gold_replay results dir: also report on solvable tasks only")
     p.add_argument("--out", help="Write the markdown report here")
     p.set_defaults(func=_cmd_report)
+
+    p = sub.add_parser("traces", help="Behaviour statistics from a run's traces and patches")
+    p.add_argument("results_dirs", nargs="+", help="Run directories; join shards with +")
+    p.set_defaults(func=_cmd_traces)
 
     p = sub.add_parser("validate", help="Validate a submission directory")
     p.add_argument("submission_dir", nargs="?", default="agents/locate")
