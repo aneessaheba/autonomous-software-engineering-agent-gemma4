@@ -24,7 +24,8 @@ find the fault, edit the code, verify, and submit a patch.
 | Empty patches | 12 with the skill vs 17 without | [results/local_eval.md](results/local_eval.md) |
 | Agent edits a file the reference fix edits | 69.8% (90 of 129) for both variants | [results/local_eval.md](results/local_eval.md) |
 | Resolution rate excluding 27 tasks whose tests need packages the sandbox lacks | 34.3% (35 of 102) vs 30.4% | [results/local_eval.md](results/local_eval.md) |
-| Kaggle public leaderboard, hidden tasks | 0.15 for `agents/locate` | [results/submissions.md](results/submissions.md) |
+| Kaggle leaderboard, hidden tasks | 0.15 public, 0.12 private for `agents/locate`; public rank 4,582 of 7,238 teams | [results/submissions.md](results/submissions.md) |
+| Short-thinking variant on Kaggle | 0.12 public, 0.10 private: worse than the original | [results/submissions.md](results/submissions.md) |
 
 The localization numbers use the full issue text as the query and the directory
 prior was chosen on the same 129 tasks, so they are an upper estimate of what
